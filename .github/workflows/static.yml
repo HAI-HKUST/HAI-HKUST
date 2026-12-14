@@ -17,7 +17,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ github.ref == 'refs/heads/main' && github.ref || github.sha }}
           persist-credentials: false
@@ -50,16 +50,16 @@ jobs:
       - name: Create short-lived publishing token
         if: steps.target.outcome == 'success'
         id: app
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3.4.0
         with:
-          app-id: ${{ vars.PUBLISH_APP_ID }}
+          client-id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
           private-key: ${{ secrets.PUBLISH_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ steps.target.outputs.repository }}
           permission-contents: write
       - name: Check out Published
         if: steps.target.outcome == 'success'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: ${{ github.repository_owner }}/${{ steps.target.outputs.repository }}
           ref: main

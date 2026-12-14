@@ -49,7 +49,7 @@ Published 的 [`build-info.json`](https://hai-hkust.github.io/build-info.json) �
 部署配置：
 
 1. Published 的 Pages 发布源为 `Deploy from a branch → main → /(root)`。
-2. 发布 App 只安装到 Published，授予仓库 `Contents: Read and write`。Source 的 Actions variables 为 `PUBLISHED_REPOSITORY`（`HAI-HKUST.github.io`）和 `PUBLISH_APP_ID`，Actions secret 为 `PUBLISH_APP_PRIVATE_KEY`。
+2. 发布 App 只安装到 Published，授予仓库 `Contents: Read and write`。Source 的 Actions variables 为 `PUBLISHED_REPOSITORY`（`HAI-HKUST.github.io`）和 `PUBLISH_APP_CLIENT_ID`，Actions secret 为 `PUBLISH_APP_PRIVATE_KEY`。
 3. 发布后可用线上 `build-info.json` 核对 Published 产物对应的 Source SHA。
 
 ## 更新 Talk 内容
