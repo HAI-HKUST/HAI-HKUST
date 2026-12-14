@@ -24,7 +24,7 @@ jobs:
       - name: Verify source and built site
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py' -v
-          python3 scripts/build_site.py --build
+          python3 preview.py --build-only
           for file in assets/js/*.js; do node --check "$file"; done
 
       - name: Install pinned browser test tooling (CI only)

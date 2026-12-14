@@ -30,6 +30,6 @@ HAI-HKUST is a bilingual, dependency-free static community site published throug
 - Introduce shared abstractions only where they reduce total maintenance; avoid ceremonial layers or artificial file splitting.
 - Do not manually edit dated cache query tokens. The build fingerprints release assets once.
 - Run: python3 -m unittest discover -s tests -p 'test_*.py' -v
-- Run: python3 scripts/build_site.py --build
+- Run: python3 preview.py --build-only
 - Check browser behavior in both languages and mobile/desktop, including navigation and Talk dialogs.
 - Major engineering changes belong in reviewed PRs; keep main deployable.

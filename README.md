@@ -25,16 +25,16 @@ favicon、应用图标和 manifest 统一保留在 `assets/favicon/`。源码中
 
 本地检查并生成与线上相同的静态网站：
 
-    python3 -m unittest discover -s tests -p 'test_*.py' -v
-    python3 scripts/build_site.py --build
+    py -3 -m unittest discover -s tests -p 'test_*.py' -v
+    py -3 preview.py --build-only
 
-直接启动静态服务器可查看源码；_site/ 为可部署产物。资源统一使用发布时生成的内容指纹版本。
+`_site/` 为可部署产物，资源使用构建生成的内容指纹。macOS 和 Linux 使用 `python3` 运行相同命令。
 
 ## SEO 与元信息
 
 首页 canonical 定义公开站点域名，首页 Open Graph 图片定义共享分享图、尺寸与替代说明；每页的 title 和 description 定义该页语义。构建脚本据此统一维护 canonical、Open Graph、Twitter Card 和 WebPage / WebSite JSON-LD，不复制个人站的身份、账号或个人资料。JSON-LD 使用精确 CSP 哈希，不开放内联脚本权限。
 
-英文静态正文由现有 `i18n.js` 字典同步，不另建内容源。修改字典或页面标题、描述后运行 `python3 scripts/build_site.py --sync` 并提交同步结果；CI 检查过期文案和元信息。普通预览仍不需要构建。
+英文静态正文由现有 `i18n.js` 字典同步，不另建内容源。修改字典或页面标题、描述后运行 `py -3 scripts/build_site.py --sync` 并提交同步结果；CI 检查过期文案和元信息。
 
 发布构建从真实页面与 Talks ID 生成 `sitemap.xml`，并在源码 `robots.txt` 规则后生成站点地图声明。站内切页同步完整元信息。`talk.html?id=...` 保留原地址，由运行时按实际 ID 设置 canonical、标题和摘要；它的详情和分享抓取仍需要支持 JavaScript 的客户端。无 ID 的 Talk 模板不列入站点地图。
 
@@ -107,15 +107,14 @@ Google Drive 视频需设置为「知道链接的任何人可查看」。
 
 ## 本地预览
 
-请在网站目录下启动本地静态服务器，不要直接用 `file://`，也不要用 `https://`（`http.server` 只支持 HTTP）：
+在源码仓库根目录运行：
 
-```bash
-cd homepage/HAI-HKUST.github.io
-python3 -m http.server 8080
+```powershell
+py -3 preview.py
 ```
 
-浏览器打开 **http://127.0.0.1:8080/**（必须是 `http`，不能是 `https`）。
+浏览器打开 **http://127.0.0.1:8765/**。默认端口被占用时，使用终端显示的地址，也可以通过 `py -3 preview.py --port 8766` 指定端口。保存页面或资源后会自动重新构建，刷新浏览器即可查看。按 Ctrl+C 停止。
 
 首次访问默认使用英文，之后保留用户的语言选择；`?lang=en` 或 `?lang=zh` 可覆盖已保存的偏好。
 
-预览源码无需先构建。站内导航保留共享导航和页脚，切换正文并支持浏览器前进、后退；带查询参数的页面、Talk 详情和锚点继续使用原生链接。移动菜单支持 Esc、点击外部关闭，并在页面恢复时复位。
+站内导航保留共享导航和页脚，切换正文并支持浏览器前进、后退；带查询参数的页面、Talk 详情和锚点继续使用原生链接。移动菜单支持 Esc、点击外部关闭，并在页面恢复时复位。
