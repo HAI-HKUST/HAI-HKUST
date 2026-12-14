@@ -9,10 +9,11 @@
 | 页面 | 内容 |
 | --- | --- |
 | [学术分享](https://hai-hkust.github.io/talks.html) | 往期讲座、讲者介绍、摘要与录播 |
-| [近期活动](https://hai-hkust.github.io/events.html) | 即将举办的讲座和活动 |
-| [社区手册](https://hai-hkust.github.io/handbook.html) · [协作](https://hai-hkust.github.io/collaboration.html) | 社区资料与参与方式 |
-| [推荐资源](https://hai-hkust.github.io/links.html) | 学生必备、学术与科研、经验指南 |
-| [团队](https://hai-hkust.github.io/team.html) | 成员与招募信息 |
+| [社区活动](https://hai-hkust.github.io/events.html) | 即将举办的讲座和活动 |
+| [飞跃手册](https://hai-hkust.github.io/handbook.html) | 社区积累的经验与资料 |
+| [项目与合作](https://hai-hkust.github.io/collaboration.html) | 项目成果与合作机会 |
+| [实用链接](https://hai-hkust.github.io/links.html) | 学生必备、学术与科研、经验指南 |
+| [共建与联系](https://hai-hkust.github.io/team.html) | 成员、招募与联系方式 |
 
 ## 项目结构
 
