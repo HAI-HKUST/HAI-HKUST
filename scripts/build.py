@@ -154,7 +154,7 @@ def verify(root: Path) -> None:
         file = root / name
         source = file.read_text(encoding="utf-8")
         if len(SEO_BLOCK.findall(source)) != 1 or render_page(source, name, identity, copy) != source:
-            raise ValueError(f'Stale SEO or English content in {name}; run scripts/build_site.py --sync')
+            raise ValueError(f'Stale SEO or English content in {name}; run scripts/build.py --sync')
         canonical_count = len(re.findall(r'<link\b[^>]*rel="canonical"', source))
         if canonical_count != (0 if name == 'talk.html' else 1):
             raise ValueError(f'Unexpected canonical count in {name}')

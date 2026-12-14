@@ -39,7 +39,7 @@ sequenceDiagram
     end
 ```
 
-PR 运行检查。发布 App 只授权 Published 写入，发布流程由 [`static.yml`](.github/workflows/static.yml) 管理。[发布仓 README 模板](PUBLISHED_README.md) 随产物同步，线上 [`build-info.json`](https://hai-hkust.github.io/build-info.json) 记录本次发布所用的源码提交和 Actions 运行。
+PR 运行检查。发布 App 只授权 Published 写入，发布流程由 [`deploy.yml`](.github/workflows/deploy.yml) 管理。[发布仓 README 模板](PUBLISHED_README.md) 随产物同步，线上 [`build-info.json`](https://hai-hkust.github.io/build-info.json) 记录本次发布所用的源码提交和 Actions 运行。
 
 ## 内容维护
 
@@ -47,5 +47,5 @@ PR 运行检查。发布 App 只授权 Published 写入，发布流程由 [`stat
 | --- | --- |
 | 往期讲座、近期活动与录播 | [`talks-data.js`](assets/js/talks-data.js)。保留已有 Talk ID，按 `past` 或 `upcoming` 设置状态。 |
 | 资源与团队成员 | [`links.html`](links.html) · [`team.html`](team.html)。资源按主要用途归类，成员资料以已确认的信息为准。 |
-| 双语文案与页面元信息 | [`i18n.js`](assets/js/i18n.js) 与对应 HTML。修改字典或页面标题、描述后运行 `py -3 scripts/build_site.py --sync`。 |
+| 双语文案与页面元信息 | [`i18n.js`](assets/js/i18n.js) 与对应 HTML。修改字典或页面标题、描述后运行 `py -3 scripts/build.py --sync`。 |
 | 样式、导航与站点资源 | [`site.css`](assets/css/site.css) · [`site.js`](assets/css/site.js) · [`assets/`](assets/)。复用共享样式，构建时自动附加资源指纹，勿手动添加 `?v=`。 |

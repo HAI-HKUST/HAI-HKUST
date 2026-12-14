@@ -10,7 +10,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("hai_build", ROOT / "scripts/build_site.py")
+spec = importlib.util.spec_from_file_location("hai_build", ROOT / "scripts/build.py")
 site = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(site)
 

@@ -7,7 +7,7 @@ import sys
 from threading import Thread
 from time import sleep
 
-from scripts.build_site import ASSETS, OUTPUT, PAGES, ROOT, build
+from scripts.build import ASSETS, OUTPUT, PAGES, ROOT, build
 
 
 DEFAULT_PORT = 8765
