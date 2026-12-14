@@ -17,6 +17,7 @@ py -3 preview.py
 ```powershell
 py -3 -m unittest discover -s tests -p 'test_*.py' -v
 py -3 preview.py --build-only
+py -3 tests/browser_smoke.py # 可选，需先安装 playwright
 ```
 
 macOS 和 Linux 用 `python3` 代替 `py -3`。网站使用原生 HTML、CSS 和 JavaScript，构建与预览使用 Python 标准库。

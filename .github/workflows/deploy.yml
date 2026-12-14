@@ -21,6 +21,9 @@ jobs:
         with:
           ref: ${{ github.ref == 'refs/heads/main' && github.ref || github.sha }}
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Verify source and built site
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py' -v
@@ -29,7 +32,7 @@ jobs:
 
       - name: Install browser test tooling (CI only)
         run: |
-          python3 -m pip install --no-cache-dir playwright
+          python3 -m pip install --no-cache-dir playwright==1.64.1
           python3 -m playwright install --with-deps chromium
       - name: Exercise published pages in Chromium
         run: python3 tests/browser_smoke.py

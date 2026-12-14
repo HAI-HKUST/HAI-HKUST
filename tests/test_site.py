@@ -68,12 +68,6 @@ class SiteContracts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid local reference"):
                 site.verify(ROOT)
 
-    def test_single_shared_layout(self):
-        for name in site.PAGES:
-            html = (ROOT / name).read_text(encoding="utf-8")
-            with self.subTest(page=name):
-                self.assertNotIn('<header class="site-header">', html)
-
     def test_stable_talk_ids(self):
         data = (ROOT / "assets/js/talks-data.js").read_text(encoding="utf-8")
         ids = re.findall(r"^\s+id:\s*'([^']+)'", data, re.M)

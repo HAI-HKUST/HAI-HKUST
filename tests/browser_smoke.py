@@ -8,22 +8,18 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
 import re
+import sys
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.build import PAGES
+
 SITE_ROOT = Path(os.environ.get("HAI_SITE_ROOT", ROOT / "_site")).resolve()
-PAGES = (
-    "index.html",
-    "talks.html",
-    "events.html",
-    "talk.html",
-    "handbook.html",
-    "collaboration.html",
-    "links.html",
-    "team.html",
-)
 VIEWPORTS = (390, 768, 1280)
 
 
@@ -65,7 +61,10 @@ def run_browser_smoke(browser_name: str, origin: str) -> None:
             static_ctx.close()
 
             # 2. Talk detail pages across all three locales
-            for tid in talk_ids(SITE_ROOT):
+            ids = talk_ids(SITE_ROOT)
+            assert ids, "Expected at least one talk ID"
+            default_talk = ids[0]
+            for tid in ids:
                 page = browser.new_page()
                 block_external(page)
                 for lang in ("en", "zh-Hant", "zh"):
@@ -99,7 +98,7 @@ def run_browser_smoke(browser_name: str, origin: str) -> None:
                         else None,
                     )
 
-                    route = "talk.html?id=uniwam" if filename == "talk.html" else filename
+                    route = f"talk.html?id={default_talk}" if filename == "talk.html" else filename
                     response = page.goto(f"{origin}/{route}", wait_until="load")
                     assert response is not None and response.status == 200, route
                     page.locator(".site-header .nav-links").wait_for(state="attached")
@@ -214,6 +213,15 @@ def run_browser_smoke(browser_name: str, origin: str) -> None:
                 )
                 assert duration_ms < 1, f"Expected reduced-motion duration < 1ms, got {duration_ms}ms"
 
+                # Theme toggle cycle: system (unset) -> light -> dark -> system (unset)
+                assert page.locator("html").get_attribute("data-theme") is None
+                page.locator("#themeToggle").click()
+                assert page.locator("html").get_attribute("data-theme") == "light"
+                page.locator("#themeToggle").click()
+                assert page.locator("html").get_attribute("data-theme") == "dark"
+                page.locator("#themeToggle").click()
+                assert page.locator("html").get_attribute("data-theme") is None
+
                 question = page.locator(".accordion-item button").first
                 question.click()
                 assert question.get_attribute("aria-expanded") == "true"
@@ -257,7 +265,7 @@ def main() -> None:
         "--browser",
         default=os.environ.get("HAI_BROWSER", "chromium"),
         choices=("chromium", "webkit", "firefox", "all"),
-        help="Playwright browser engine to exercise (default: chromium)",
+        help="Playwright browser engine to exercise; 'all' runs chromium and webkit (default: chromium)",
     )
     args = parser.parse_args()
     browsers = ("chromium", "webkit") if args.browser == "all" else (args.browser,)
