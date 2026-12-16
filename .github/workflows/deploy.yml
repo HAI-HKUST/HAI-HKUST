@@ -17,11 +17,11 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref == 'refs/heads/main' && github.ref || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Verify source and built site
@@ -53,7 +53,7 @@ jobs:
       - name: Create short-lived publishing token
         if: steps.target.outcome == 'success'
         id: app
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3
         with:
           client-id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
           private-key: ${{ secrets.PUBLISH_APP_PRIVATE_KEY }}
@@ -62,7 +62,7 @@ jobs:
           permission-contents: write
       - name: Check out Published
         if: steps.target.outcome == 'success'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/${{ steps.target.outputs.repository }}
           ref: main
