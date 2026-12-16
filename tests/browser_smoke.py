@@ -115,21 +115,22 @@ def run_browser_smoke(browser_name: str, origin: str) -> None:
                         assert page.locator('link[rel="canonical"]').count() == 1
 
                     # Trilingual toggle cycle: en -> zh-Hant -> zh-CN
-                    nav_en = (page.locator(".nav-links a").first.text_content() or "").strip()
+                    assert (page.locator(".nav-links a").first.text_content() or "").strip() == "Home", filename
+                    assert (page.locator('#navLinks a[href="team.html"]').text_content() or "").strip() == "Community", filename
                     if width == 1280:
                         assert page.locator(".site-header .nav-wrap").evaluate("el => el.scrollWidth <= el.clientWidth")
 
                     page.locator("#langToggle").click()
                     assert page.locator("html").get_attribute("lang") == "zh-Hant", filename
-                    nav_hant = (page.locator(".nav-links a").first.text_content() or "").strip()
-                    assert nav_hant and nav_hant != nav_en, filename
+                    assert (page.locator(".nav-links a").first.text_content() or "").strip() == "首頁", filename
+                    assert (page.locator('#navLinks a[href="team.html"]').text_content() or "").strip() == "共建與聯繫", filename
                     if width == 1280:
                         assert page.locator(".site-header .nav-wrap").evaluate("el => el.scrollWidth <= el.clientWidth")
 
                     page.locator("#langToggle").click()
                     assert page.locator("html").get_attribute("lang") == "zh-CN", filename
-                    nav_hans = (page.locator(".nav-links a").first.text_content() or "").strip()
-                    assert nav_hans and nav_hans != nav_en, filename
+                    assert (page.locator(".nav-links a").first.text_content() or "").strip() == "首页", filename
+                    assert (page.locator('#navLinks a[href="team.html"]').text_content() or "").strip() == "共建与联系", filename
                     if width == 1280:
                         assert page.locator(".site-header .nav-wrap").evaluate("el => el.scrollWidth <= el.clientWidth")
 
@@ -139,6 +140,24 @@ def run_browser_smoke(browser_name: str, origin: str) -> None:
                         assert page.locator("#menuToggle").get_attribute("aria-expanded") == "true", filename
                         page.locator("#menuToggle").click()
                         assert page.locator("#menuToggle").get_attribute("aria-expanded") == "false", filename
+
+                    # External member link opens in a new tab without SPA interception
+                    if filename == "team.html" and width == 1280:
+                        member_link = page.locator(".member-grid a[href]").first
+                        url = member_link.evaluate("el => el.href")
+                        page.context.route(
+                            url,
+                            lambda route: route.fulfill(content_type="text/html", body="<title>Member homepage</title>"),
+                        )
+                        try:
+                            with page.expect_popup() as popup_info:
+                                member_link.click()
+                            popup = popup_info.value
+                            popup.wait_for_load_state()
+                            assert popup.url == url, f"Expected member link popup {url}, got {popup.url}"
+                            popup.close()
+                        finally:
+                            page.context.unroute(url)
 
                     # On-demand Talk replay dialog
                     if filename == "talks.html":

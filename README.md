@@ -17,7 +17,7 @@ py -3 preview.py
 ```powershell
 py -3 -m unittest discover -s tests -p 'test_*.py' -v
 py -3 preview.py --build-only
-py -3 tests/browser_smoke.py # 可选，需先安装 playwright
+py -3 tests/browser_smoke.py # 可选，首次需先运行 py -3 -m pip install playwright 与 py -3 -m playwright install chromium
 ```
 
 macOS 和 Linux 用 `python3` 代替 `py -3`。网站使用原生 HTML、CSS 和 JavaScript，构建与预览使用 Python 标准库。
@@ -49,4 +49,4 @@ PR 运行检查。发布 App 只授权 Published 写入，发布流程由 [`depl
 | 往期讲座、近期活动与录播 | [`talks-data.js`](assets/js/talks-data.js)。保留已有 Talk ID，按 `past` 或 `upcoming` 设置状态。 |
 | 资源与团队成员 | [`links.html`](links.html) · [`team.html`](team.html)。资源按主要用途归类，成员资料以已确认的信息为准。 |
 | 双语文案与页面元信息 | [`i18n.js`](assets/js/i18n.js) 与对应 HTML。修改字典或页面标题、描述后运行 `py -3 scripts/build.py --sync`。 |
-| 样式、导航与站点资源 | [`site.css`](assets/css/site.css) · [`site.js`](assets/css/site.js) · [`assets/`](assets/)。复用共享样式，构建时自动附加资源指纹，勿手动添加 `?v=`。 |
+| 样式、导航与站点资源 | [`site.css`](assets/css/site.css) · [`site.js`](assets/js/site.js) · [`assets/`](assets/)。复用共享样式，构建时自动附加资源指纹，勿手动添加 `?v=`。 |
